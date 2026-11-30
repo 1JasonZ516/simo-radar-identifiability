@@ -1,5 +1,7 @@
 # SIMO Radar Identifiability
 
+[![CPU tests](https://github.com/1JasonZ516/simo-radar-identifiability/actions/workflows/cpu.yml/badge.svg?branch=main)](https://github.com/1JasonZ516/simo-radar-identifiability/actions/workflows/cpu.yml)
+
 Near-field SIMO radar software for relative calibration, bistatic ranging, imaging, and finite-dimensional analysis of identifiability and response fidelity.
 
 A sharp reflection in a radar image can admit several explanations. Different ranges, clock offsets, and multipath geometries can fit the same spectra. The software measures range sensitivity after nuisance fitting and separates the effects of ridge bias and background fitting on the held response.
