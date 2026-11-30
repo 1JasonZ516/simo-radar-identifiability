@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite this repository and the version you ran."
 title: "SIMO Radar Identifiability"
 type: software
+abstract: "Reference software for near-field SIMO radar calibration, conditional ranging, imaging, common-clock identifiability, and held-response fidelity."
 version: 1.0.0
+date-released: "2026-11-30"
 authors:
   - given-names: Tianle
     family-names: Zi
@@ -11,4 +13,5 @@ keywords:
   - radar
   - inverse problems
   - identifiability
+  - near-field imaging
   - numerical linear algebra
