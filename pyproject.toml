@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simo-radar-identifiability"
+version = "1.0.0"
+description = "Physics-based near-field SIMO radar and finite-dimensional identifiability and fidelity analysis"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.8,<4"]
+gpu = ["torch>=2.4,<3"]
+
+[project.scripts]
+simo-radar = "simo_radar.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
