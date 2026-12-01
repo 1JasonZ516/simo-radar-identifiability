@@ -30,6 +30,8 @@ simo-radar --output outputs/quick-start.json
 python -m unittest discover -s tests
 ```
 
+On Windows PowerShell, use `.venv\Scripts\Activate.ps1` for the activation step.
+
 The command generates an independent SIMO scene and reports the adjoint check, image peak, synchronized range fit, clock sensitivity, and Schur certificate. Try the [common-clock example](docs/api.md#range-sensitivity-with-a-common-clock) and the [Schur error example](docs/api.md#schur-held-response-error-and-worst-direction). The [reproduction guide](docs/reproduction.md) covers figure regeneration, sparse inversion, and the archived full-scale study.
 
 ## Selected synthetic results
