@@ -20,6 +20,8 @@ The renderer regenerates the synthetic overview and fidelity figures from the sa
 
 Additional tests cover the RF phase against directly sampled RF, complex and real-stack adjoints, finite mirror/edge geometry, quadrature derivatives, continuous optimization, conditional profiles, structured covariance, sparse inference, and supported numerical refusal. The tests use authored synthetic arrays.
 
+Cite the software and the version you ran using [CITATION.cff](../CITATION.cff). The standalone software is available under the [BSD 3-Clause License](../LICENSE).
+
 ## Level 3. Full-scale archived research
 
 The measured study used separate calibration, fixed descriptive evaluation, and full-aperture imaging runs. The large training-side inverse problems used matrix-free blocks and iterative regularization paths on GPU. Access to original observations, labels, measurement geometry files, calibration products, and the formal production runner requires the corresponding custodian. Full-scale results are archived evidence. The large GPU workflows and inherited production configurations depend on sealed resource and observation protocols.
