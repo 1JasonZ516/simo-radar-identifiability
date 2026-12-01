@@ -61,6 +61,8 @@ def main() -> None:
         ("synthetic-overview-mobile.png", (2, 1), (5.3, 8.4)),
     ]:
         fig, (ax, bx) = plt.subplots(*shape, figsize=size, layout="constrained")
+        if shape == (1, 2):
+            fig.get_layout_engine().set(wspace=0.10)
         draw_image(fig, ax, image)
         draw_clock(bx, clock)
         fig.savefig(args.output_dir / name, dpi=168, facecolor="white", metadata={"Software": "simo-radar"})
@@ -73,8 +75,9 @@ def main() -> None:
         ("total_error", "Total held-response error", BLUE, "-"),
     ]:
         ax.semilogx(fidelity["penalty"], fidelity[key], style, color=color, linewidth=2.2, label=title)
-    ax.axvline(0.2, color="#677886", alpha=0.55, linewidth=1)
-    ax.set(xlabel=r"Scatterer penalty $\lambda$", ylabel="Relative held-response norm",
+    ax.axvline(0.2, color="#677886", alpha=0.75, linewidth=1, label=r"$\lambda=0.2$ reference")
+    ax.set(xlabel=r"Scatterer penalty $\lambda$ (background penalty $\mu=0.3$)",
+           ylabel=r"Error norm / $\|A_Hx\|$",
            title="Same-direction error in a two-column synthetic model")
     ax.grid(alpha=0.19)
     ax.legend(frameon=False, loc="upper left")

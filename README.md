@@ -2,7 +2,7 @@
 
 [![CPU tests](https://github.com/1JasonZ516/simo-radar-identifiability/actions/workflows/cpu.yml/badge.svg?branch=main)](https://github.com/1JasonZ516/simo-radar-identifiability/actions/workflows/cpu.yml)
 
-A near-field SIMO radar image can show a sharp reflection while different ranges, clock offsets, or paths fit the same spectra. This package measures how much range sensitivity survives clock fitting and how much response error remains after joint background fitting.
+A sharp reflection in a near-field SIMO radar image can coexist with weak constraints on the reflector’s range. This research software combines physics-based calibration, ranging, and imaging with two mathematical analyses. The first quantifies the loss of range sensitivity after common-clock fitting. The second measures how joint background fitting affects held-response fidelity.
 
 <picture>
   <source media="(max-width: 640px)" srcset="figures/synthetic-overview-mobile.png">
@@ -13,8 +13,8 @@ A near-field SIMO radar image can show a sharp reflection while different ranges
 
 ## Two analyses
 
-- **Range sensitivity after a common-clock fit.** For a parallel reflector with independent complex receiver gains, clock profiling retains the weighted variance of the range derivative across bistatic baselines. Finite-distance bounds quantify the loss. With fixed baselines and weights and positive weighted baseline-square variance, the retained fraction decays as $d^{-4}$ in the far field. A real-stack projection handles general local nuisance tangents.
-- **Held-response fidelity.** Schur elimination separates scatterer-only ridge bias from the increment due to joint background fitting. A small background increment can coexist with a large total error. Evaluating both terms on one coefficient vector exposes their interference. A generalized eigenproblem gives the worst-case ratio on a fixed support with a positive definite response Gram. Structural nulls and unresolved numerical ranks have separate statuses.
+- **Range sensitivity after a common-clock fit.** For a planar reflector parallel to the array, the phase model allows independent complex receiver gains and one unknown common clock. Relative to a known clock, the retained fraction of local range sensitivity is $\rho(d)=\operatorname{Var}_w(g)/\mathbb E_w[g^2]$, where $g$ is the scaled range derivative. The fraction decays as $d^{-4}$ in the far field for fixed baselines and weights with positive weighted variance of squared baselines. Finite-distance bounds quantify the loss, and a real-stack projection handles general local nuisance tangents.
+- **Held-response fidelity.** Schur elimination writes the complete error map as $E=E_0+D$, with scatterer-only ridge bias $E_0$ and joint background increment $D$. Both terms are evaluated on the same coefficient direction $x$ and normalized by the clean held-response norm $\|A_Hx\|$. The squared complete error includes the cross term $2\operatorname{Re}\langle E_0x,Dx\rangle$. A generalized Hermitian eigenproblem gives the worst-case ratio on a fixed support with a positive-definite response Gram matrix. Structural nulls and numerically unresolved ranks have separate statuses.
 
 The software shares a blocked complex128 forward/adjoint pair and a second-Nyquist-zone RF phase convention across calibration, ranging, imaging, and continuous inversion.
 
@@ -30,7 +30,7 @@ simo-radar --output outputs/quick-start.json
 python -m unittest discover -s tests
 ```
 
-The command generates an independent SIMO scene and reports the adjoint check, image peak, synchronized range fit, clock sensitivity, and Schur certificate. The [reproduction guide](docs/reproduction.md) covers figure regeneration, sparse inversion, and the archived full-scale study.
+The command generates an independent SIMO scene and reports the adjoint check, image peak, synchronized range fit, clock sensitivity, and Schur certificate. Try the [common-clock example](docs/api.md#range-sensitivity-with-a-common-clock) and the [Schur error example](docs/api.md#schur-held-response-error-and-worst-direction). The [reproduction guide](docs/reproduction.md) covers figure regeneration, sparse inversion, and the archived full-scale study.
 
 ## Selected synthetic results
 
@@ -41,6 +41,10 @@ The command generates an independent SIMO scene and reports the adjoint check, i
 | Synchronized plane profile | True distance 0.870 m | Interior candidate 0.870 m |
 | Shared-clock sensitivity | 96 distances, 4 baselines | Fitted far-range log–log slope -3.9989 |
 | Joint ridge fidelity | 2-column support at $\lambda=0.2$ and $\mu=0.3$ | Same-direction increment 1.13%, total error 89.79%, worst total ratio 0.9036 |
+
+![Held-response error versus ridge penalty for scatterer-only bias, background increment, and complete error](figures/synthetic-fidelity.svg)
+
+*Held-response fidelity along a fixed scatterer direction. All three curves are normalized by the same clean held-response norm, $\|A_Hx\|$. At $\lambda=0.2$ and $\mu=0.3$, the background increment is 1.13%, while the complete response error is 89.79%. Separately, the worst-case complete error-to-response ratio over the fixed support is 0.9036.*
 
 Each value is regenerated by the [CPU demonstration](src/simo_radar/synthetic.py). The [methods](docs/mathematics.md) give the model assumptions and the denominator of each reported ratio.
 
@@ -54,7 +58,7 @@ Each value is regenerated by the [CPU demonstration](src/simo_radar/synthetic.py
 | Identifiability and fidelity | `parallel_plane_sensitivity`, `projected_gram`, `schur_response_errors`, `worst_response_ratio` |
 | Research extensions | Continuous geometry, variable projection, group-sparse FISTA, SBL, implicit fields, finite-surface multipath, optional CUDA operator |
 
-See the [API notes](docs/api.md) for array layouts, units, and extension maturity.
+See the [API module map](docs/api.md#module-map) for array layouts, units, and extension maturity, and the [mathematical formulation](docs/mathematics.md) for the model assumptions.
 
 ## Paper and citation
 
